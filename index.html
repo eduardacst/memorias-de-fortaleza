@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memórias de Fortaleza · Episódio 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --panel:#121212; --card:#181818; --card-hover:#262626;
+  --text:#fff; --muted:#b3b3b3; --line:#2a2a2a;
+  --accent:#6cc9e8; --hero:#1d4c63;
+  --radius:8px;
+  font-family:Figtree,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);display:grid;grid-template-columns:280px 1fr;grid-template-rows:1fr 88px;gap:8px;padding:8px;overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* sidebar */
+.side{grid-row:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.box{background:var(--panel);border-radius:var(--radius);padding:8px 12px}
+.brand{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:900;font-size:1.05rem}
+.nav a{display:flex;gap:16px;align-items:center;padding:10px 12px;color:var(--muted);text-decoration:none;font-weight:700;border-radius:6px}
+.nav a:hover{color:var(--text)}
+.lib{flex:1;overflow:auto}
+.lib h2{font-size:1rem;color:var(--muted);padding:10px 12px}
+.lib a{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:6px;text-decoration:none}
+.lib a:hover{background:var(--card-hover)}
+.lib .thumb{width:48px;height:48px;border-radius:4px;background:var(--card-hover);display:grid;place-items:center;flex:none}
+.lib small{color:var(--muted);display:block}
+
+/* main */
+.main{grid-row:1;grid-column:2;background:var(--panel);border-radius:var(--radius);overflow:auto;position:relative;scroll-behavior:smooth}
+.hero{padding:64px 32px 24px;display:flex;gap:24px;align-items:flex-end;background:linear-gradient(180deg,var(--hero),#143445 70%,var(--panel))}
+.cover{aspect-ratio:1;background-size:cover;background-position:center;background-color:#2a6f8f;border-radius:6px;box-shadow:0 4px 60px rgba(0,0,0,.5)}
+.hero .cover{width:232px;flex:none}
+.hero h1{font-size:clamp(2rem,6vw,5rem);line-height:1;font-weight:900;letter-spacing:-.03em;margin:8px 0 20px}
+.hero p{font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hero b{font-weight:700}
+.dim{color:var(--muted)}
+.controls{display:flex;align-items:center;gap:24px;padding:20px 32px;background:linear-gradient(180deg,rgba(20,52,69,.5),transparent)}
+.play-big{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#000;display:grid;place-items:center;transition:transform .1s}
+.play-big:hover{transform:scale(1.06)}
+.ghost{border:1px solid #727272;border-radius:999px;padding:6px 16px;font-weight:700;font-size:.85rem}
+.ghost:hover{border-color:#fff}
+.row{display:grid;grid-template-columns:40px 1fr 120px;gap:16px;align-items:center;padding:8px 16px;margin:0 16px;border-radius:4px}
+.row.head{color:var(--muted);font-size:.8rem;border-bottom:1px solid var(--line);border-radius:0;padding-bottom:8px;margin-bottom:8px}
+.row.ep{cursor:pointer}
+.row.ep:hover{background:rgba(255,255,255,.1)}
+.row .n{text-align:center;color:var(--muted)}
+.row.on .t{color:var(--accent)}
+.row .t{font-weight:700}
+.row .d{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+section{padding:32px}
+h2.sec{font-size:1.6rem;font-weight:900;letter-spacing:-.02em;margin-bottom:16px}
+.about{max-width:68ch;line-height:1.65;color:#e6e6e6}
+.about p+p{margin-top:1em}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;transition:background .2s}
+.card:hover{background:var(--card-hover)}
+.card h3{font-size:1rem;margin-bottom:4px}
+.card p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.avatar{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;font-weight:900;color:#0b2530;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);background-size:cover;background-position:center}
+.people .card{text-align:left}
+.role{font-size:.85rem;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.split .card{padding:24px}
+.split h3{font-size:1.25rem;margin-bottom:10px}
+.split p{font-size:.95rem;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+.chip{background:var(--card);border-radius:999px;padding:7px 14px;font-size:.85rem}
+.src{display:block;text-decoration:none}
+.src h3{display:flex;justify-content:space-between;gap:8px}
+.src .go{color:var(--accent)}
+.note{font-size:.85rem;color:var(--muted);margin-top:16px;max-width:68ch;line-height:1.5}
+
+
+.srclist{list-style:none;padding:0;display:flex;flex-direction:column}
+.srclist li a{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:10px 12px;border-radius:6px;text-decoration:none}
+.srclist li a:hover{background:rgba(255,255,255,.1)}
+.srclist .ico{width:48px;height:48px;border-radius:4px;background:var(--card-hover);display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:var(--accent)}
+.srclist b{display:block}
+.srclist small{color:var(--muted)}
+.srclist .go{color:var(--muted)}
+.srclist li a:hover .go{color:var(--accent)}
+
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.gal-head h2{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--card);cursor:zoom-in;padding:0;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.tile:hover img{transform:scale(1.04)}
+.tile .cap{position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:.82rem}
+.tile.empty{cursor:default;display:grid;place-items:center;text-align:center;padding:16px;border:1px dashed #444;color:var(--muted);font-size:.8rem;line-height:1.5}
+.tile.empty code{color:var(--accent)}
+dialog{border:0;background:transparent;max-width:92vw;max-height:92vh;color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:92vw;max-height:80vh;border-radius:6px;display:block;margin:auto}
+dialog p{text-align:center;margin-top:12px}
+footer{padding:32px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin:16px 32px 0}
+.spacer{height:24px}
+
+/* player */
+.player{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:16px;padding:0 8px}
+.now{display:flex;gap:12px;align-items:center;min-width:0}
+.now .cover{width:56px;flex:none;box-shadow:none;border-radius:4px}
+.now b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now small{color:var(--muted)}
+.center{display:flex;flex-direction:column;align-items:center;gap:6px}
+.btns{display:flex;align-items:center;gap:18px}
+.btns button{color:var(--muted);display:grid;place-items:center}
+.btns button:hover{color:#fff}
+.btns .pp{width:34px;height:34px;border-radius:50%;background:#fff;color:#000}
+.btns .pp:hover{transform:scale(1.06);color:#000}
+.bar{display:flex;gap:8px;align-items:center;width:100%;max-width:620px;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,0%),#4d4d4d var(--p,0%));flex:1;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;opacity:0}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{opacity:1}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+.vol{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.vol input{max-width:100px;flex:none;width:100px}
+.hide{display:none!important}
+
+@media (max-width:860px){
+  body{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .side{display:none}
+  .main{grid-column:1}
+  .hero{flex-direction:column;align-items:flex-start;padding:32px 20px 16px}
+  .hero .cover{width:min(220px,60vw)}
+  section{padding:24px 20px}
+  .controls{padding:16px 20px}
+  .row{margin:0 4px;grid-template-columns:32px 1fr 70px}
+  .row .date{display:none}
+  .player{grid-template-columns:1fr;gap:6px;padding:8px}
+  .vol{display:none}
+  .now{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="side">
+  <div class="box">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#6cc9e8"/><path d="M6 21V15h3v6zM10 21V11h3v10zM14 21V6h3v15zM18 21v-8h3v8z" fill="#0b2530"/></svg>
+      Memórias de Fortaleza
+    </div>
+    <nav class="nav" aria-label="Seções">
+      <a href="#topo" data-go>Início</a>
+      <a href="#sobre" data-go>Sobre o episódio</a>
+      <a href="#fontes" data-go>Fontes parassonoras</a>
+      <a href="#galeria" data-go>Galeria</a>
+    </nav>
+  </div>
+  <div class="box lib">
+    <h2>Nesta página</h2>
+    <a href="#equipe" data-go><span class="thumb">🎙️</span><span>Quem fez<small>Equipe e entrevistados</small></span></a>
+    <a href="#ufc" data-go><span class="thumb">🏛️</span><span>UFC<small>Instituição</small></span></a>
+    <a href="#oficina" data-go><span class="thumb">🎧</span><span>Oficina de Podcast<small>Disciplina</small></span></a>
+    <a href="#fontes" data-go><span class="thumb">🔗</span><span>Fontes<small>Referências do episódio</small></span></a>
+    <a href="#galeria" data-go><span class="thumb">🖼️</span><span>Galeria<small>Imagens do episódio</small></span></a>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main class="main" id="main">
+  <header class="hero" id="topo">
+    <div class="cover" role="img" aria-label="Capa do podcast Memórias de Fortaleza"></div>
+    <div>
+      <p class="dim"><b style="color:#fff">Podcast</b></p>
+      <h1>Memórias Póstumas do Edifício São Pedro</h1>
+      <p><b>Memórias de Fortaleza</b> <span class="dim">• Episódio 1 • Oficina de Podcast, UFC</span></p>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="play-big" id="playBig" aria-label="Reproduzir episódio">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path id="bigIcon" d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+
+  <div class="row head"><span class="n">#</span><span>Título</span><span class="d">Duração</span></div>
+  <div class="row ep" id="epRow" tabindex="0" role="button" aria-label="Tocar episódio 1">
+    <span class="n" id="epNum">1</span>
+    <span><span class="t">Memórias Póstumas do Edifício São Pedro</span><br><small class="dim">Memórias de Fortaleza</small></span>
+    <span class="d" id="epDur">--:--</span>
+  </div>
+
+  <section id="sobre">
+    <h2 class="sec">Sobre o episódio</h2>
+    <div class="about">
+      <p>Dez e cinco de um domingo, na Praia de Iracema. Onde hoje existe uma praça cercada de grades, já ficou um dos prédios mais luxuosos de Fortaleza: o Iracema Plaza Hotel, mais conhecido como Edifício São Pedro.</p>
+      <p>O episódio volta ao tempo. Inaugurado em 1951, o prédio inspirado na arquitetura de Miami parecia um cruzeiro à beira-mar e recebeu governadores, artistas e jogadores campeões do mundo. Depois vieram a crise, a mudança de hotel para moradia, as rachaduras, o abandono, o tombamento que nunca saiu e, em 2024, a demolição.</p>
+      <p>Com as vozes da arquiteta Júlia Pompeu, do historiador Paulo Sá e do memorialista Nirez, o episódio pergunta o que uma cidade perde quando um prédio assim vem abaixo, e o que fica no lugar dele.</p>
+    </div>
+  </section>
+
+  <section id="equipe">
+    <h2 class="sec">Quem fez</h2>
+    <div class="people">
+      <div class="card"><div class="avatar" role="img" aria-label="Foto de Eduarda Castro" style="background-color:#6cc9e8;background-image:url('images/Eduarda.jpeg')"></div><h3>Eduarda Castro</h3><p class="role">Roteiro</p></div>
+      <div class="card"><div class="avatar" role="img" aria-label="Foto de Isabele Meireles" style="background-color:#f2c879;background-image:url('images/Isabele.jpeg')"></div><h3>Isabele Meireles</h3><p class="role">Narração</p></div>
+      <div class="card"><div class="avatar" role="img" aria-label="Foto de Tainara Nascimento" style="background-color:#e9a1b5;background-image:url('images/Tainara.jpeg')"></div><h3>Tainara Nascimento</h3><p class="role">Edição</p></div>
+    </div>
+    <h2 class="sec" style="margin-top:36px;font-size:1.2rem">Vozes do episódio</h2>
+    <div class="chips">
+      <span class="chip">Júlia Pompeu, arquiteta</span>
+      <span class="chip">Paulo Sá, historiador</span>
+      <span class="chip">Nirez, memorialista</span>
+      <span class="chip">Ulisses, relato da visita ao prédio</span>
+      <span class="chip">Lúcio Brasileiro, em arquivo</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div class="card" id="ufc">
+        <h3>Universidade Federal do Ceará</h3>
+        <p>A UFC é a universidade federal do estado, sediada em Fortaleza. O podcast nasce no curso de Sistemas e Mídias Digitais, do Instituto UFC Virtual, e o próprio terreno do antigo São Pedro hoje abriga a Praça Cultural UFC, onde está previsto o Centro de Artes, Cultura e Eventos (CACE).</p>
+      </div>
+      <div class="card" id="oficina">
+        <h3>Oficina de Podcast</h3>
+        <p>Disciplina do curso de Sistemas e Mídias Digitais da UFC, com orientação da professora Andrea Pinheiro. É nela que a turma pesquisa, entrevista, roteiriza, grava e edita um episódio do começo ao fim. “Memórias de Fortaleza” é o resultado desse trabalho.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fontes">
+    <h2 class="sec">Fontes sonoras</h2>
+    <ul class="srclist" id="sourceList"></ul>
+  </section>
+
+  <section id="galeria">
+    <div class="gal-head">
+      <h2 class="sec">Galeria</h2>
+      <label class="ghost" style="cursor:pointer">Adicionar imagens
+        <input type="file" id="imgFiles" accept="image/*" multiple class="hide">
+      </label>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <footer>Memórias de Fortaleza · Projeto da disciplina Oficina de Podcast, Sistemas e Mídias Digitais, UFC.<br>Layout inspirado no Spotify, feito apenas para fins educacionais.</footer>
+  <div class="spacer"></div>
+</main>
+
+<!-- ============ PLAYER ============ -->
+<div class="player" role="region" aria-label="Player">
+  <div class="now">
+    <div class="cover"></div>
+    <div style="min-width:0"><b>Memórias Póstumas do Edifício São Pedro</b><small>Memórias de Fortaleza</small></div>
+  </div>
+  <div class="center">
+    <div class="btns">
+      <button id="back" aria-label="Voltar 15 segundos"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="8.2" y="16.5" font-size="6.5" font-weight="700" font-family="Figtree,Arial">15</text></svg></button>
+      <button class="pp" id="pp" aria-label="Reproduzir"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path id="ppIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button id="fwd" aria-label="Avançar 15 segundos"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="8.2" y="16.5" font-size="6.5" font-weight="700" font-family="Figtree,Arial">15</text></svg></button>
+    </div>
+    <div class="bar"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Posição"><span id="tot">0:00</span></div>
+  </div>
+  <div class="vol">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#b3b3b3" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+    <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+  </div>
+</div>
+
+<audio id="audio" preload="metadata" src="audio/episodio-1.mp3"></audio>
+
+<dialog id="lightbox"><img alt=""><p></p></dialog>
+
+<script>
+/* ===== CONFIGURAÇÃO: ajuste aqui ===== */
+const COVER = "images/capa.jpg";                 // capa do podcast
+const SOURCES = [                                // fontes: adicione ou remova linhas aqui (arquivo solto ao lado do index.html também vale)
+  {ico:"📄", nome:"TCC - Júlia Pompeu", url:"https://drive.google.com/file/d/1oNbscQcU0pYzETf59v0-ZzG5M04Da9B5/view?usp=drive_link", desc:"Trabalho de conclusão de curso da entrevistada"},
+  {nome:"Saiba a história do Edifício São Pedro, que foi hotel de luxo e nasceu há 73 anos na orla de Fortaleza", url:"https://diariodonordeste.verdesmares.com.br/ceara/saiba-a-historia-do-edificio-sao-pedro-que-foi-hotel-de-luxo-e-nasceu-ha-73-anos-na-orla-de-fortaleza-1.3486057", desc:"Diário do Nordeste"},
+  {nome:"Comphic aprova tombamento do Edifício São Pedro", url:"https://www.fortaleza.ce.gov.br/noticias/comphic-aprova-tombamento-do-edificio-sao-pedro", desc:"Prefeitura de Fortaleza"},
+  {nome:"Nota oficial sobre a demolição do Edifício São Pedro", url:"https://www.cauce.gov.br/nota-oficial-sobre-a-demolicao-do-edificio-sao-pedro/", desc:"CAU/CE"},
+  {ico:"▶", nome:"Vídeo sobre o Edifício São Pedro", url:"https://www.youtube.com/watch?v=eyvjeGlsXAg", desc:"YouTube"}
+];
+const GALLERY = Array.from({length:16}, (_, i) => ({   // images/IMG1.jpg ... IMG16.jpg
+  file:`images/IMG${i+1}.jpg`, cap:""                      // para legenda, troque o cap de uma imagem
+}));
+const CAPTIONS = {                                         // opcional: legendas por número, ex.: 3:"Fachada em 1960"
+};
+GALLERY.forEach((g, i) => g.cap = CAPTIONS[i+1] || "");
+
+/* ===== capa: usa a imagem se existir, senão um desenho provisório ===== */
+const fallback = "data:image/svg+xml;utf8," + encodeURIComponent(
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fb8"/><stop offset="1" stop-color="#e9d6a8"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><g fill="#fff"><rect x="90" y="250" width="26" height="90"/><rect x="120" y="210" width="26" height="130"/><rect x="150" y="170" width="26" height="170"/><rect x="180" y="100" width="40" height="240"/><rect x="224" y="170" width="26" height="170"/><rect x="254" y="210" width="26" height="130"/><rect x="284" y="250" width="26" height="90"/></g><rect y="340" width="400" height="60" fill="#1d4c63"/></svg>');
+document.querySelectorAll(".cover").forEach(c => c.style.backgroundImage = `url("${fallback}")`);
+const probe = new Image();
+probe.onload = () => document.querySelectorAll(".cover").forEach(c => c.style.backgroundImage = `url("${COVER}")`);
+probe.src = COVER;
+
+/* ===== player ===== */
+const $ = id => document.getElementById(id);
+const audio = $("audio"), seek = $("seek"), vol = $("vol");
+const PLAY = "M8 5v14l11-7z", PAUSE = "M6 5h4v14H6zm8 0h4v14h-4z";
+const fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "0:00";
+const paint = el => el.style.setProperty("--p", (el.value - el.min) / (el.max - el.min) * 100 + "%");
+
+function toggle(){ audio.paused ? audio.play().catch(()=>alert("Não encontramos o áudio. Coloque o arquivo em audio/episodio-1.mp3.")) : audio.pause(); }
+function sync(){
+  const p = audio.paused;
+  $("ppIcon").setAttribute("d", p ? PLAY : PAUSE);
+  $("bigIcon").setAttribute("d", p ? PLAY : PAUSE);
+  $("pp").setAttribute("aria-label", p ? "Reproduzir" : "Pausar");
+  $("playBig").setAttribute("aria-label", p ? "Reproduzir episódio" : "Pausar episódio");
+  $("epRow").classList.toggle("on", !p);
+  $("epNum").textContent = p ? "1" : "▶";
+}
+$("pp").onclick = $("playBig").onclick = toggle;
+$("epRow").onclick = toggle;
+$("epRow").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+$("back").onclick = () => audio.currentTime = Math.max(0, audio.currentTime - 15);
+$("fwd").onclick = () => audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+audio.onplay = audio.onpause = sync;
+audio.onloadedmetadata = () => { seek.max = audio.duration; $("tot").textContent = $("epDur").textContent = fmt(audio.duration); paint(seek); };
+audio.ontimeupdate = () => { seek.value = audio.currentTime; $("cur").textContent = fmt(audio.currentTime); paint(seek); };
+audio.onended = sync;
+seek.oninput = () => { audio.currentTime = seek.value; paint(seek); };
+vol.oninput = () => { audio.volume = vol.value; paint(vol); };
+paint(vol);
+
+/* ===== navegação ===== */
+document.querySelectorAll("[data-go]").forEach(a => a.onclick = e => {
+  e.preventDefault();
+  document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+
+/* ===== fontes sonoras ===== */
+const list = $("sourceList");
+SOURCES.forEach(f => {
+  const li = document.createElement("li");
+  const web = /^https?:/.test(f.url);
+  const host = web ? new URL(f.url).hostname.replace(/^www\./, "") : "arquivo do projeto";
+  li.innerHTML = `<a target="_blank" rel="noopener"><span class="ico"></span><span><b></b><small></small></span><span class="go">↗</span></a>`;
+  const a = li.querySelector("a"); a.href = web ? f.url : encodeURI(f.url);
+  li.querySelector(".ico").textContent = f.ico || f.nome.charAt(0);
+  li.querySelector("b").textContent = f.nome;
+  li.querySelector("small").textContent = (f.desc ? f.desc + " · " : "") + host;
+  list.append(li);
+});
+
+/* ===== galeria ===== */
+const gal = $("gallery"), box = $("lightbox");
+function open(src, cap){ box.querySelector("img").src = src; box.querySelector("img").alt = cap; box.querySelector("p").textContent = cap; box.showModal(); }
+box.onclick = () => box.close();
+function tile(src, cap){
+  const b = document.createElement("button"); b.className = "tile"; b.type = "button";
+  b.innerHTML = `<img alt=""><span class="cap"></span>`;
+  const img = b.querySelector("img");
+  img.src = src;                                  // CORREÇÃO: faltava definir o src da miniatura
+  img.alt = cap || "Imagem da galeria";
+  b.querySelector(".cap").textContent = cap;
+  if (!cap) b.querySelector(".cap").remove();
+  b.onclick = () => open(src, cap);
+  return b;
+}
+function empty(item){
+  const d = document.createElement("div"); d.className = "tile empty";
+  d.innerHTML = `Coloque a imagem em<br><code></code>`;
+  d.querySelector("code").textContent = item.file;
+  return d;
+}
+GALLERY.forEach(item => {
+  const holder = empty(item); gal.append(holder);
+  const im = new Image();
+  im.onload = () => holder.replaceWith(tile(item.file, item.cap));
+  im.src = item.file;
+});
+$("imgFiles").onchange = e => {
+  [...e.target.files].forEach(f => gal.prepend(tile(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, ""))));
+};
+</script>
+</body>
+</html>
